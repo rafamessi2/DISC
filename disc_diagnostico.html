@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico DISC de Autoconhecimento</title>
+<style>
+  :root{
+    --color-d:#e53e3e;
+    --color-d-bg:#fdeceb;
+    --color-i:#f59e0b;
+    --color-i-bg:#fef3e2;
+    --color-s:#22c55e;
+    --color-s-bg:#e9f9ee;
+    --color-c:#3b82f6;
+    --color-c-bg:#e8f0fe;
+    --accent:#4f46e5;
+    --accent-dark:#4338ca;
+    --bg:#f4f5f9;
+    --card-bg:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --radius:16px;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background:linear-gradient(180deg,#f4f5f9 0%, #eef0f7 100%);
+    color:var(--text);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .app-wrapper{
+    max-width:820px;
+    margin:0 auto;
+    padding:24px 16px 60px;
+  }
+
+  .screen{ display:none; animation:fadeIn .35s ease; }
+  .screen.active{ display:block; }
+
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .card{
+    background:var(--card-bg);
+    border-radius:var(--radius);
+    box-shadow:0 4px 24px rgba(15,23,42,0.06);
+    padding:32px;
+    border:1px solid var(--border);
+  }
+
+  @media (max-width:600px){
+    .card{ padding:22px; }
+    .app-wrapper{ padding:12px 10px 40px; }
+  }
+
+  /* ===== INTRO ===== */
+  .brand{
+    text-align:center;
+    margin-bottom:28px;
+  }
+  .brand .badge{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:14px;
+  }
+  .brand h1{
+    font-size:28px;
+    margin:0 0 6px;
+    font-weight:700;
+  }
+  .brand p.subtitle{
+    color:var(--muted);
+    font-size:15px;
+    margin:0;
+  }
+
+  .disc-letters{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin:22px 0;
+    flex-wrap:wrap;
+  }
+  .letter-chip{
+    flex:1 1 130px;
+    max-width:170px;
+    border-radius:12px;
+    padding:14px 10px;
+    text-align:center;
+    color:#fff;
+    font-weight:600;
+  }
+  .letter-chip small{
+    display:block;
+    font-weight:400;
+    font-size:12px;
+    margin-top:4px;
+    opacity:.95;
+  }
+  .letter-chip.d{ background:var(--color-d); }
+  .letter-chip.i{ background:var(--color-i); }
+  .letter-chip.s{ background:var(--color-s); }
+  .letter-chip.c{ background:var(--color-c); }
+
+  .info-block{
+    background:#f8f9fc;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px 20px;
+    margin:18px 0;
+    font-size:14.5px;
+  }
+
+  .disclaimer{
+    background:#fff7e6;
+    border:1px solid #f5d98b;
+    border-radius:12px;
+    padding:16px 20px;
+    font-size:14px;
+    color:#7a5b00;
+    margin:18px 0;
+  }
+  .disclaimer strong{ color:#5c4400; }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:none;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    padding:14px 26px;
+    border-radius:12px;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:active{ transform:scale(0.98); }
+  .btn-primary{
+    background:var(--accent);
+    color:#fff;
+    box-shadow:0 6px 16px rgba(79,70,229,0.28);
+  }
+  .btn-primary:hover{ background:var(--accent-dark); }
+  .btn-secondary{
+    background:#fff;
+    color:var(--accent);
+    border:1.5px solid var(--accent);
+  }
+  .btn-secondary:hover{ background:#f1f0ff; }
+  .btn-ghost{
+    background:#f1f2f6;
+    color:var(--text);
+  }
+  .btn-ghost:hover{ background:#e6e7ee; }
+  .btn:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+    box-shadow:none;
+  }
+  .btn-block{ width:100%; }
+
+  .center-actions{
+    text-align:center;
+    margin-top:26px;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+    font-size:13.5px;
+    color:var(--muted);
+    font-weight:600;
+  }
+
+  .progress-outer{
+    width:100%;
+    height:10px;
+    background:#eceef4;
+    border-radius:999px;
+    overflow:hidden;
+    margin-bottom:26px;
+  }
+  .progress-inner{
+    height:100%;
+    background:linear-gradient(90deg, var(--accent), #7c6ff0);
+    border-radius:999px;
+    transition:width .3s ease;
+    width:2%;
+  }
+
+  .question-text{
+    font-size:20px;
+    font-weight:700;
+    margin:0 0 22px;
+  }
+
+  .options-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:8px;
+  }
+
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    border:1.5px solid var(--border);
+    border-radius:12px;
+    padding:14px 16px;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+    font-size:15px;
+  }
+  .option:hover{ border-color:#c7caf5; background:#fafaff; }
+  .option.selected{
+    border-color:var(--accent);
+    background:#f1f0ff;
+  }
+  .option .radio-dot{
+    flex:none;
+    width:19px;
+    height:19px;
+    border-radius:50%;
+    border:2px solid #c7cad3;
+    margin-top:2px;
+    position:relative;
+  }
+  .option.selected .radio-dot{
+    border-color:var(--accent);
+  }
+  .option.selected .radio-dot::after{
+    content:"";
+    position:absolute;
+    inset:3px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+
+  .validation-msg{
+    color:#c0392b;
+    font-size:13.5px;
+    font-weight:600;
+    min-height:18px;
+    margin:8px 0 4px;
+  }
+
+  .quiz-nav{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:22px;
+  }
+  .quiz-nav .btn{ flex:1; }
+
+  /* ===== RESULT ===== */
+  .result-title{
+    text-align:center;
+    margin-bottom:6px;
+  }
+  .result-title h2{
+    font-size:24px;
+    margin:10px 0 4px;
+  }
+  .result-title .lead{
+    color:var(--muted);
+    font-size:14.5px;
+  }
+
+  .distribution{
+    margin:26px 0;
+  }
+  .dist-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  .dist-label{
+    width:120px;
+    font-size:13.5px;
+    font-weight:700;
+    flex:none;
+  }
+  .dist-bar-outer{
+    flex:1;
+    height:16px;
+    background:#eef0f6;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .dist-bar-inner{
+    height:100%;
+    border-radius:999px;
+    transition:width .6s ease;
+  }
+  .dist-pct{
+    width:48px;
+    text-align:right;
+    font-weight:700;
+    font-size:13.5px;
+    flex:none;
+  }
+  .dist-row.bar-d .dist-bar-inner{ background:var(--color-d); }
+  .dist-row.bar-i .dist-bar-inner{ background:var(--color-i); }
+  .dist-row.bar-s .dist-bar-inner{ background:var(--color-s); }
+  .dist-row.bar-c .dist-bar-inner{ background:var(--color-c); }
+
+  .profile-highlight{
+    text-align:center;
+    padding:22px;
+    border-radius:14px;
+    margin:20px 0 8px;
+    color:#fff;
+    font-weight:700;
+    font-size:19px;
+  }
+
+  .section-block{
+    margin-top:26px;
+    padding-top:20px;
+    border-top:1px solid var(--border);
+  }
+  .section-block h3{
+    font-size:16.5px;
+    margin:0 0 10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .section-block h3::before{
+    content:"";
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--accent);
+    flex:none;
+  }
+  .section-block p{ margin:0 0 8px; font-size:14.5px; }
+  .section-block ul{ margin:6px 0 0; padding-left:20px; }
+  .section-block li{ margin-bottom:6px; font-size:14.5px; }
+
+  .summary-phrase{
+    text-align:center;
+    font-size:17px;
+    font-weight:700;
+    font-style:italic;
+    padding:20px;
+    background:#f8f9fc;
+    border-radius:12px;
+    margin-top:26px;
+    border:1px dashed #c7cad3;
+  }
+
+  .result-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:30px;
+  }
+  .result-actions .btn{ flex:1 1 180px; }
+
+  .copy-feedback{
+    text-align:center;
+    font-size:13px;
+    color:var(--color-s);
+    font-weight:700;
+    margin-top:10px;
+    min-height:16px;
+  }
+
+  .footer-note{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:26px;
+  }
+
+  /* PRINT */
+  @media print{
+    body{ background:#fff; }
+    .quiz-nav, .result-actions, .btn, .center-actions{ display:none !important; }
+    .card{ box-shadow:none; border:none; padding:0; }
+    .section-block{ break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- ===================== TELA 1: INTRODUÇÃO ===================== -->
+  <section id="screen-intro" class="screen active">
+    <div class="card">
+      <div class="brand">
+        <span class="badge">Ferramenta de autoconhecimento</span>
+        <h1>Diagnóstico DISC de Autoconhecimento</h1>
+        <p class="subtitle">Entenda seu estilo comportamental predominante em cerca de 10 minutos.</p>
+      </div>
+
+      <div class="info-block">
+        <strong>O que é o DISC?</strong><br>
+        O DISC é um modelo comportamental que organiza tendências de comportamento em quatro estilos: Dominância (D), Influência (I), Estabilidade (S) e Conformidade (C). Ele ajuda a entender como você tende a agir, decidir, se comunicar e se relacionar no dia a dia — não define quem você é de forma fixa, mas mostra padrões de comportamento que podem ser observados e trabalhados.
+      </div>
+
+      <div class="disc-letters">
+        <div class="letter-chip d">D<small>Dominância</small></div>
+        <div class="letter-chip i">I<small>Influência</small></div>
+        <div class="letter-chip s">S<small>Estabilidade</small></div>
+        <div class="letter-chip c">C<small>Conformidade</small></div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Aviso importante:</strong> este é um instrumento de reflexão e autoconhecimento comportamental, não um teste psicológico clínico. Ele não diagnostica transtornos, não substitui terapia, avaliação psicológica ou orientação profissional especializada. Use o resultado como um ponto de partida para reflexão, não como uma definição fixa da sua personalidade.
+      </div>
+
+      <div class="info-block">
+        Você vai responder <strong>50 perguntas de múltipla escolha</strong>. Em cada uma, escolha a alternativa que mais se parece com o seu comportamento típico — não existe resposta certa ou errada. Ao final, você recebe um diagnóstico completo e prático do seu perfil.
+      </div>
+
+      <div class="center-actions">
+        <button class="btn btn-primary btn-block" onclick="startTest()">Começar teste</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TELA 2: QUESTIONÁRIO ===================== -->
+  <section id="screen-quiz" class="screen">
+    <div class="card">
+      <div class="quiz-header">
+        <span id="question-counter">Pergunta 1 de 50</span>
+        <span id="question-percent">2%</span>
+      </div>
+      <div class="progress-outer">
+        <div class="progress-inner" id="progress-bar"></div>
+      </div>
+
+      <h2 class="question-text" id="question-text"></h2>
+      <div class="options-list" id="options-list"></div>
+
+      <div class="validation-msg" id="validation-msg"></div>
+
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" id="btn-back" onclick="goBack()">← Voltar</button>
+        <button class="btn btn-primary" id="btn-next" onclick="goNext()">Avançar →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TELA 3: RESULTADO ===================== -->
+  <section id="screen-result" class="screen">
+    <div class="card" id="result-card">
+      <!-- preenchido via JS -->
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* =========================================================================
+   DIAGNÓSTICO DISC — LÓGICA COMPLETA
+   Estrutura: dados das perguntas -> estado do quiz -> cálculo de resultado
+   -> conteúdo dos perfis -> renderização das telas.
+   ========================================================================= */
+
+/* ---------------------- 1. BANCO DE 50 PERGUNTAS ---------------------- */
+/* Cada pergunta tem 4 alternativas, uma para cada perfil (D, I, S, C).
+   A ordem de exibição varia entre as perguntas para não criar um padrão
+   visual que revele qual alternativa pertence a qual perfil. */
+
+const questions = [
+  { q: "Quando preciso resolver um problema, eu geralmente...", options: [
+    { t:"D", text:"Tomo uma decisão rápida e parto para a ação." },
+    { t:"I", text:"Converso com outras pessoas para trocar ideias." },
+    { t:"S", text:"Procuro manter a calma e entender o impacto nas pessoas." },
+    { t:"C", text:"Analiso os detalhes antes de decidir." } ]},
+  { q: "Diante de uma decisão importante, o que mais pesa para mim é...", options: [
+    { t:"I", text:"Como as pessoas envolvidas vão reagir e se sentir motivadas." },
+    { t:"S", text:"Manter a estabilidade e evitar riscos desnecessários." },
+    { t:"C", text:"Ter dados suficientes para justificar a escolha." },
+    { t:"D", text:"Chegar ao resultado desejado o mais rápido possível." } ]},
+  { q: "Na maioria das conversas importantes, eu...", options: [
+    { t:"S", text:"Escuto com atenção antes de me posicionar." },
+    { t:"C", text:"Organizo o raciocínio antes de falar, com clareza e precisão." },
+    { t:"D", text:"Vou direto ao ponto, sem rodeios." },
+    { t:"I", text:"Uso entusiasmo e histórias para engajar quem está ouvindo." } ]},
+  { q: "Quando surge um conflito, minha primeira reação é...", options: [
+    { t:"C", text:"Buscar entender os fatos antes de reagir." },
+    { t:"D", text:"Confrontar diretamente o que está incomodando." },
+    { t:"I", text:"Tentar aliviar a tensão com bom humor ou conversa." },
+    { t:"S", text:"Evitar o confronto e buscar uma saída pacífica." } ]},
+  { q: "Quando estou sob muita pressão, eu tendo a...", options: [
+    { t:"D", text:"Acelerar e assumir o controle da situação." },
+    { t:"I", text:"Buscar apoio de outras pessoas para dividir a tensão." },
+    { t:"S", text:"Me retrair e tentar manter tudo como está." },
+    { t:"C", text:"Buscar mais informações antes de agir." } ]},
+  { q: "Em relação à organização do meu dia a dia...", options: [
+    { t:"I", text:"Prefiro flexibilidade a uma agenda muito rígida." },
+    { t:"S", text:"Gosto de manter uma rotina previsível e estável." },
+    { t:"C", text:"Planejo com detalhes e listas antes de agir." },
+    { t:"D", text:"Foco no que traz resultado, mesmo sem grande planejamento." } ]},
+  { q: "Nas minhas relações pessoais, eu costumo...", options: [
+    { t:"S", text:"Ser leal e constante, valorizando a confiança ao longo do tempo." },
+    { t:"C", text:"Ser mais reservado até conhecer bem a pessoa." },
+    { t:"D", text:"Ser direto sobre o que penso, mesmo que incomode." },
+    { t:"I", text:"Criar vínculo rápido e gostar de estar cercado de gente." } ]},
+  { q: "Diante de uma mudança inesperada, eu...", options: [
+    { t:"C", text:"Preciso de tempo para analisar o impacto antes de aceitar." },
+    { t:"D", text:"Me adapto rápido e sigo em frente." },
+    { t:"I", text:"Fico animado com a novidade e as possibilidades." },
+    { t:"S", text:"Sinto desconforto e prefiro uma adaptação gradual." } ]},
+  { q: "Ao planejar um projeto novo, eu...", options: [
+    { t:"D", text:"Defino a meta e parto para a execução rapidamente." },
+    { t:"I", text:"Envolvo outras pessoas para construir o plano junto." },
+    { t:"S", text:"Prefiro seguir um passo a passo já testado antes." },
+    { t:"C", text:"Detalho cada etapa antes de começar." } ]},
+  { q: "Quando assumo a liderança de um grupo, eu...", options: [
+    { t:"I", text:"Motivo as pessoas com entusiasmo e reconhecimento." },
+    { t:"S", text:"Escuto a todos antes de definir um caminho." },
+    { t:"C", text:"Estruturo processos claros para todos seguirem." },
+    { t:"D", text:"Defino a direção e cobro resultado." } ]},
+  { q: "Quando estou emocionalmente abalado, eu...", options: [
+    { t:"S", text:"Prefiro processar sozinho e com calma antes de falar sobre isso." },
+    { t:"C", text:"Analiso racionalmente o que aconteceu antes de reagir." },
+    { t:"D", text:"Canalizo a energia em ação para resolver o que gerou o problema." },
+    { t:"I", text:"Busco conversar com alguém para desabafar." } ]},
+  { q: "Sobre rotina no trabalho ou nos estudos, eu...", options: [
+    { t:"C", text:"Gosto de seguir um método bem definido." },
+    { t:"D", text:"Prefiro variedade e desafios a repetição." },
+    { t:"I", text:"Fico entediado com tarefas repetitivas rapidamente." },
+    { t:"S", text:"Me sinto confortável com previsibilidade e constância." } ]},
+  { q: "Em relação às minhas metas pessoais, eu...", options: [
+    { t:"D", text:"Persigo com foco total até alcançar o resultado." },
+    { t:"I", text:"Fico mais motivado quando compartilho a meta com outras pessoas." },
+    { t:"S", text:"Prefiro metas realistas e alcançáveis com consistência." },
+    { t:"C", text:"Defino metas com critérios claros e mensuráveis." } ]},
+  { q: "Quando recebo uma crítica, minha reação inicial é...", options: [
+    { t:"I", text:"Ficar chateado por um momento, mas logo busco ver o lado positivo." },
+    { t:"S", text:"Levar para o lado pessoal, mesmo sem demonstrar." },
+    { t:"C", text:"Avaliar se a crítica tem fundamento antes de reagir." },
+    { t:"D", text:"Questionar ou rebater se achar que não faz sentido." } ]},
+  { q: "No trabalho, eu prefiro...", options: [
+    { t:"S", text:"Um ambiente estável, colaborativo e sem muita pressão." },
+    { t:"C", text:"Trabalhar com processos claros e critérios bem definidos." },
+    { t:"D", text:"Ter autonomia para decidir e agir rápido." },
+    { t:"I", text:"Um ambiente dinâmico, social e cheio de interação." } ]},
+  { q: "Diante de um problema técnico complexo, eu...", options: [
+    { t:"C", text:"Investigo a fundo antes de propor uma solução." },
+    { t:"D", text:"Testo rapidamente uma solução e ajusto pelo caminho." },
+    { t:"I", text:"Chamo outras pessoas para pensar em conjunto." },
+    { t:"S", text:"Sigo um processo conhecido para resolver com segurança." } ]},
+  { q: "Quando duas opções parecem igualmente boas, eu...", options: [
+    { t:"D", text:"Escolho a que trouxer resultado mais rápido." },
+    { t:"I", text:"Escolho a que gerar mais entusiasmo e engajamento." },
+    { t:"S", text:"Escolho a mais segura e menos arriscada." },
+    { t:"C", text:"Escolho depois de comparar dados e critérios objetivos." } ]},
+  { q: "Em uma reunião, eu costumo...", options: [
+    { t:"I", text:"Falar bastante e trazer energia para a discussão." },
+    { t:"S", text:"Falar pouco, mas contribuir quando percebo que é importante." },
+    { t:"C", text:"Trazer dados e fatos para embasar a discussão." },
+    { t:"D", text:"Direcionar a conversa para decisões práticas." } ]},
+  { q: "Quando alguém discorda fortemente de mim, eu...", options: [
+    { t:"S", text:"Procuro entender o ponto de vista e evitar embate." },
+    { t:"C", text:"Peço para a pessoa justificar com argumentos concretos." },
+    { t:"D", text:"Defendo meu ponto com firmeza." },
+    { t:"I", text:"Tento encontrar um meio-termo de forma leve." } ]},
+  { q: "Em um prazo apertado, eu...", options: [
+    { t:"C", text:"Fico ansioso se não tiver todas as informações necessárias." },
+    { t:"D", text:"Aumento o ritmo e cobro resultado de mim e dos outros." },
+    { t:"I", text:"Busco motivar o time para enfrentar o desafio juntos." },
+    { t:"S", text:"Prefiro manter a calma e seguir no ritmo possível." } ]},
+  { q: "Minha mesa de trabalho ou espaço pessoal costuma ser...", options: [
+    { t:"D", text:"Funcional, sem eu me importar muito com organização visual." },
+    { t:"I", text:"Um pouco bagunçado, porque estou sempre entre uma coisa e outra." },
+    { t:"S", text:"Organizado do meu jeito, com as coisas onde sempre estiveram." },
+    { t:"C", text:"Muito organizado, cada coisa no seu lugar." } ]},
+  { q: "Em um grupo novo de pessoas, eu...", options: [
+    { t:"I", text:"Puxo assunto com facilidade e me aproximo rápido." },
+    { t:"S", text:"Prefiro observar antes de me aproximar de alguém." },
+    { t:"C", text:"Fico mais reservado até entender a dinâmica do grupo." },
+    { t:"D", text:"Assumo naturalmente uma posição de destaque." } ]},
+  { q: "Ao mudar de emprego, cidade ou rotina, eu...", options: [
+    { t:"S", text:"Sinto insegurança e prefiro me preparar bem antes." },
+    { t:"C", text:"Preciso entender todos os detalhes antes de decidir." },
+    { t:"D", text:"Encaro como um novo desafio e sigo em frente." },
+    { t:"I", text:"Fico animado com as novas possibilidades e pessoas." } ]},
+  { q: "Antes de uma viagem ou evento importante, eu...", options: [
+    { t:"C", text:"Planejo cada detalhe com antecedência." },
+    { t:"D", text:"Resolvo o essencial e me adapto ao que surgir." },
+    { t:"I", text:"Penso em como vai ser divertido e quem vai estar junto." },
+    { t:"S", text:"Prefiro seguir um roteiro já conhecido e confortável." } ]},
+  { q: "Se algo dá errado em um projeto que lidero, eu...", options: [
+    { t:"D", text:"Assumo o controle imediatamente e corrijo o rumo." },
+    { t:"I", text:"Reúno o time para buscar uma solução juntos." },
+    { t:"S", text:"Mantenho a calma e busco não gerar pânico no grupo." },
+    { t:"C", text:"Investigo a causa raiz antes de agir." } ]},
+  { q: "Quando estou muito animado com algo, eu...", options: [
+    { t:"I", text:"Compartilho com todo mundo ao meu redor." },
+    { t:"S", text:"Guardo para mim até ter certeza de que vai dar certo." },
+    { t:"C", text:"Analiso se a expectativa é realista antes de me empolgar." },
+    { t:"D", text:"Já parto para colocar em prática." } ]},
+  { q: "Sobre horários e compromissos, eu...", options: [
+    { t:"S", text:"Prefiro manter os mesmos horários sempre que possível." },
+    { t:"C", text:"Sigo rigorosamente o que está planejado." },
+    { t:"D", text:"Me adapto conforme a prioridade do momento." },
+    { t:"I", text:"Às vezes perco a noção do tempo em conversas ou atividades." } ]},
+  { q: "Quando não alcanço uma meta, eu...", options: [
+    { t:"C", text:"Analiso o que deu errado em detalhes." },
+    { t:"D", text:"Redefino a estratégia e tento de novo rapidamente." },
+    { t:"I", text:"Busco apoio ou motivação de outras pessoas." },
+    { t:"S", text:"Levo mais tempo para me reorganizar emocionalmente." } ]},
+  { q: "Quando um colega aponta um erro meu publicamente, eu...", options: [
+    { t:"D", text:"Respondo na hora, mesmo que de forma direta." },
+    { t:"I", text:"Fico incomodado, mas tento manter o clima leve." },
+    { t:"S", text:"Fico quieto no momento, mas penso bastante depois." },
+    { t:"C", text:"Peço detalhes para entender exatamente o que errei." } ]},
+  { q: "Prefiro trabalhar...", options: [
+    { t:"I", text:"Em equipe, trocando ideias o tempo todo." },
+    { t:"S", text:"De forma colaborativa, mas em ritmo tranquilo." },
+    { t:"C", text:"De forma independente, com foco e concentração." },
+    { t:"D", text:"Sozinho, no meu ritmo e sem muita supervisão." } ]},
+  { q: "Ao encontrar um erro em algo que já estava pronto, eu...", options: [
+    { t:"S", text:"Corrijo com calma, sem me estressar." },
+    { t:"C", text:"Reviso tudo com cuidado para não deixar passar outro erro." },
+    { t:"D", text:"Corrijo rápido e sigo para a próxima tarefa." },
+    { t:"I", text:"Comento com alguém para aliviar a frustração." } ]},
+  { q: "Antes de comprar algo caro, eu...", options: [
+    { t:"C", text:"Pesquiso bastante e comparo várias opções." },
+    { t:"D", text:"Decido rápido se acredito que vale a pena." },
+    { t:"I", text:"Peço a opinião de amigos ou pessoas próximas." },
+    { t:"S", text:"Penso com calma por alguns dias antes de decidir." } ]},
+  { q: "Ao explicar uma ideia para alguém, eu...", options: [
+    { t:"D", text:"Vou direto ao ponto principal." },
+    { t:"I", text:"Uso exemplos e histórias para tornar mais interessante." },
+    { t:"S", text:"Explico com calma, verificando se a pessoa entendeu." },
+    { t:"C", text:"Detalho o passo a passo com precisão." } ]},
+  { q: "Quando vejo um conflito entre outras pessoas, eu...", options: [
+    { t:"I", text:"Tento aliviar o clima com bom humor." },
+    { t:"S", text:"Prefiro não me envolver, a menos que seja necessário." },
+    { t:"C", text:"Analiso os fatos antes de opinar." },
+    { t:"D", text:"Dou minha opinião direta sobre quem está certo." } ]},
+  { q: "Quando tudo parece dar errado ao mesmo tempo, eu...", options: [
+    { t:"S", text:"Tento manter a calma e resolver uma coisa de cada vez." },
+    { t:"C", text:"Faço uma lista para organizar prioridades." },
+    { t:"D", text:"Ajo rápido na primeira coisa que consigo resolver." },
+    { t:"I", text:"Busco desabafar com alguém para aliviar a tensão." } ]},
+  { q: "Sobre prazos e compromissos, eu...", options: [
+    { t:"C", text:"Me planejo com antecedência para não correr no fim." },
+    { t:"D", text:"Rendo mais sob um pouco de pressão de prazo." },
+    { t:"I", text:"Às vezes deixo para depois porque me envolvo com outras coisas." },
+    { t:"S", text:"Prefiro cumprir aos poucos, sem deixar acumular." } ]},
+  { q: "Em uma amizade ou relação próxima, o que mais valorizo é...", options: [
+    { t:"D", text:"Sinceridade, mesmo que direta." },
+    { t:"I", text:"Boas conversas e momentos divertidos juntos." },
+    { t:"S", text:"Confiança e constância ao longo do tempo." },
+    { t:"C", text:"Respeito e coerência entre o que a pessoa diz e faz." } ]},
+  { q: "Quando meus planos mudam de última hora, eu...", options: [
+    { t:"I", text:"Me adapto rápido, até acho interessante o imprevisto." },
+    { t:"S", text:"Fico desconfortável e preciso de um tempo para me ajustar." },
+    { t:"C", text:"Fico incomodado por não ter conseguido planejar melhor." },
+    { t:"D", text:"Sigo em frente sem grandes dificuldades." } ]},
+  { q: "Ao definir prioridades da semana, eu...", options: [
+    { t:"S", text:"Prefiro manter o de sempre, ajustando pouco." },
+    { t:"C", text:"Organizo por ordem de importância e urgência, de forma detalhada." },
+    { t:"D", text:"Foco no que traz mais resultado imediato." },
+    { t:"I", text:"Deixo espaço para imprevistos e oportunidades sociais." } ]},
+  { q: "Como líder, o que mais me preocupa é...", options: [
+    { t:"C", text:"Garantir que tudo seja feito com qualidade e precisão." },
+    { t:"D", text:"Alcançar a meta estabelecida no prazo." },
+    { t:"I", text:"Manter o time motivado e engajado." },
+    { t:"S", text:"Manter um ambiente de confiança e cooperação." } ]},
+  { q: "Quando sinto raiva ou frustração, eu...", options: [
+    { t:"D", text:"Expresso na hora, de forma direta." },
+    { t:"I", text:"Falo sobre o que senti com alguém de confiança." },
+    { t:"S", text:"Prefiro guardar até me acalmar." },
+    { t:"C", text:"Analiso racionalmente o motivo antes de reagir." } ]},
+  { q: "Em relação a experimentar coisas novas no dia a dia...", options: [
+    { t:"I", text:"Adoro novidade e mudo de atividade com frequência." },
+    { t:"S", text:"Prefiro o que já conheço e me traz conforto." },
+    { t:"C", text:"Gosto de testar, mas depois de entender bem antes." },
+    { t:"D", text:"Topo qualquer novidade que traga um desafio interessante." } ]},
+  { q: "Meu jeito de acompanhar o progresso de uma meta é...", options: [
+    { t:"S", text:"Ir revisando aos poucos, sem pressa." },
+    { t:"C", text:"Acompanhar com métricas e indicadores claros." },
+    { t:"D", text:"Focar apenas no resultado final, sem me prender ao processo." },
+    { t:"I", text:"Compartilhar o progresso com outras pessoas para me manter motivado." } ]},
+  { q: "Depois de receber uma crítica construtiva, eu...", options: [
+    { t:"C", text:"Reviso detalhadamente onde posso melhorar." },
+    { t:"D", text:"Ajo rápido para corrigir e seguir em frente." },
+    { t:"I", text:"Preciso processar emocionalmente antes de aceitar totalmente." },
+    { t:"S", text:"Levo um tempo para refletir com calma sobre o que foi dito." } ]},
+  { q: "Meu ritmo natural de trabalho é...", options: [
+    { t:"D", text:"Rápido e focado em entregar logo." },
+    { t:"I", text:"Variável, dependendo do quanto estou engajado com o assunto." },
+    { t:"S", text:"Constante, sem grandes picos de velocidade." },
+    { t:"C", text:"Metódico, seguindo etapas bem definidas." } ]},
+  { q: "Ao lidar com um problema que envolve várias pessoas, eu...", options: [
+    { t:"I", text:"Reúno todo mundo para conversar e alinhar juntos." },
+    { t:"S", text:"Procuro uma solução que não deixe ninguém prejudicado." },
+    { t:"C", text:"Analiso os fatos antes de propor qualquer solução." },
+    { t:"D", text:"Assumo a frente e proponho uma solução direta." } ]},
+  { q: "Quando preciso decidir sob incerteza, eu...", options: [
+    { t:"S", text:"Prefiro esperar mais informações antes de agir." },
+    { t:"C", text:"Busco dados adicionais mesmo que isso atrase a decisão." },
+    { t:"D", text:"Decido com o que tenho e ajusto depois se necessário." },
+    { t:"I", text:"Confio na minha intuição e no que sinto sobre a situação." } ]},
+  { q: "Em um trabalho em equipe, meu papel natural costuma ser...", options: [
+    { t:"C", text:"O que garante qualidade e revisão do que é entregue." },
+    { t:"D", text:"O que direciona e cobra o andamento das tarefas." },
+    { t:"I", text:"O que mantém o time motivado e conectado." },
+    { t:"S", text:"O que garante que todos estejam alinhados e bem." } ]},
+  { q: "Quando um imprevisto atrapalha meu planejamento, eu...", options: [
+    { t:"D", text:"Ajusto rápido e sigo com o que for possível fazer." },
+    { t:"I", text:"Procuro ver o lado positivo e me adapto com bom humor." },
+    { t:"S", text:"Preciso de um tempo para me reorganizar emocionalmente." },
+    { t:"C", text:"Fico incomodado até entender exatamente o que mudou e por quê." } ]},
+  { q: "No fim das contas, o que mais me define no dia a dia é...", options: [
+    { t:"I", text:"Minha capacidade de me conectar e motivar as pessoas." },
+    { t:"S", text:"Minha constância e confiabilidade nas relações e tarefas." },
+    { t:"C", text:"Minha atenção a detalhes e busca por fazer as coisas certas." },
+    { t:"D", text:"Minha determinação em alcançar resultados." } ]}
+];
+
+const TOTAL_QUESTIONS = questions.length; // 50
+
+/* ---------------------- 2. ESTADO DO QUIZ ---------------------- */
+let currentIndex = 0;
+let answers = new Array(TOTAL_QUESTIONS).fill(null); // guarda "D","I","S" ou "C"
+
+/* ---------------------- 3. CONTROLE DE TELAS ---------------------- */
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startTest(){
+  currentIndex = 0;
+  answers = new Array(TOTAL_QUESTIONS).fill(null);
+  showScreen("screen-quiz");
+  renderQuestion();
+}
+
+/* ---------------------- 4. RENDERIZAÇÃO DO QUESTIONÁRIO ---------------------- */
+function renderQuestion(){
+  const item = questions[currentIndex];
+  document.getElementById("question-counter").textContent = `Pergunta ${currentIndex + 1} de ${TOTAL_QUESTIONS}`;
+  const pct = Math.round(((currentIndex + 1) / TOTAL_QUESTIONS) * 100);
+  document.getElementById("question-percent").textContent = pct + "%";
+  document.getElementById("progress-bar").style.width = pct + "%";
+  document.getElementById("question-text").textContent = item.q;
+  document.getElementById("validation-msg").textContent = "";
+
+  const list = document.getElementById("options-list");
+  list.innerHTML = "";
+
+  item.options.forEach((opt, idx) => {
+    const div = document.createElement("div");
+    div.className = "option" + (answers[currentIndex] === opt.t ? " selected" : "");
+    div.innerHTML = `<span class="radio-dot"></span><span>${opt.text}</span>`;
+    div.addEventListener("click", () => selectOption(opt.t));
+    list.appendChild(div);
+  });
+
+  // botão voltar desabilitado na primeira pergunta
+  document.getElementById("btn-back").disabled = currentIndex === 0;
+  // texto do botão avançar muda na última pergunta
+  document.getElementById("btn-next").textContent = currentIndex === TOTAL_QUESTIONS - 1 ? "Ver resultado →" : "Avançar →";
+}
+
+function selectOption(type){
+  answers[currentIndex] = type;
+  document.getElementById("validation-msg").textContent = "";
+  renderQuestion();
+}
+
+function goBack(){
+  if(currentIndex === 0) return;
+  currentIndex--;
+  renderQuestion();
+}
+
+function goNext(){
+  if(!answers[currentIndex]){
+    document.getElementById("validation-msg").textContent = "Selecione uma alternativa para continuar.";
+    return;
+  }
+
+  if(currentIndex === TOTAL_QUESTIONS - 1){
+    // valida se todas as perguntas foram respondidas antes de finalizar
+    const semResposta = answers.findIndex(a => a === null);
+    if(semResposta !== -1){
+      currentIndex = semResposta;
+      renderQuestion();
+      document.getElementById("validation-msg").textContent = "Você ainda não respondeu esta pergunta.";
+      return;
+    }
+    finishTest();
+    return;
+  }
+
+  currentIndex++;
+  renderQuestion();
+}
+
+/* ---------------------- 5. CÁLCULO DO RESULTADO ---------------------- */
+function calculateScores(){
+  const scores = { D:0, I:0, S:0, C:0 };
+  answers.forEach(a => { if(a) scores[a]++; });
+  return scores;
+}
+
+function calculatePercentages(scores){
+  const pct = {};
+  Object.keys(scores).forEach(k => {
+    pct[k] = Math.round((scores[k] / TOTAL_QUESTIONS) * 100);
+  });
+  return pct;
+}
+
+/* Regra de perfil principal x perfil misto:
+   - Ordena os 4 perfis por pontuação.
+   - O perfil misto só é considerado se o segundo colocado tiver pelo menos
+     40% da soma dos dois perfis mais altos (equivalente a uma relação de
+     até 60/40 entre eles).
+   - Combinações mistas só existem para pares "adjacentes" da roda DISC
+     (D-I, I-S, S-C, C-D, nos dois sentidos). Pares opostos (D-S, I-C) não
+     geram combinação — nesse caso, usamos apenas o perfil principal. */
+function determineProfile(scores){
+  const ordered = Object.keys(scores).sort((a,b) => scores[b] - scores[a]);
+  const first = ordered[0];
+  const second = ordered[1];
+  const firstScore = scores[first];
+  const secondScore = scores[second];
+
+  const sumTop2 = firstScore + secondScore;
+  const secondShare = sumTop2 > 0 ? (secondScore / sumTop2) : 0;
+
+  const isBalanced = secondShare >= 0.4 && secondScore > 0;
+
+  const comboKey = first + second; // ex: "DI", "SC", etc.
+  const validCombos = ["DI","ID","DC","CD","IS","SI","SC","CS"];
+
+  if(isBalanced && validCombos.includes(comboKey) && mixedProfiles[comboKey]){
+    return { type:"mixed", primary:first, secondary:second, comboKey:comboKey };
+  }
+
+  return { type:"single", primary:first, secondary: isBalanced ? second : null };
+}
+
+/* ---------------------- 6. CONTEÚDO DOS PERFIS PUROS ---------------------- */
+const profiles = {
+  D: {
+    name: "Dominância",
+    color: "var(--color-d)",
+    bg: "var(--color-d-bg)",
+    description: "Você tende a ser direto, objetivo e orientado para resultados. Gosta de decidir rápido, assumir controle das situações e avançar sem enrolação. Desafios motivam você mais do que rotina, e perder tempo com detalhes ou conversas longas costuma incomodar.",
+    strengths: [
+      "Toma decisões rápidas mesmo sob incerteza",
+      "Assume responsabilidade e não foge de desafios",
+      "Foca em resultado e mantém o ritmo do grupo",
+      "Lida bem com pressão e prazos apertados",
+      "Tem iniciativa e não espera ser mandado",
+      "Confronta problemas diretamente, sem rodeios"
+    ],
+    challenges: [
+      "Pode parecer autoritário ou impaciente com quem pensa diferente",
+      "Tende a pular etapas de planejamento para agir mais rápido",
+      "Dificuldade em ouvir opiniões contrárias sem se irritar",
+      "Pode atropelar sentimentos alheios em nome do resultado",
+      "Baixa tolerância a processos lentos ou burocráticos",
+      "Risco de tomar decisões precipitadas por excesso de confiança"
+    ],
+    useStrengths: "Use sua capacidade de decisão para destravar situações em que outras pessoas estão paralisadas. Assuma a liderança em projetos que exigem ritmo e clareza de objetivo. Aproveite sua tolerância a risco para testar ideias que outros hesitariam em experimentar.",
+    handleWeaknesses: "Antes de decidir, pergunte-se: 'estou pulando alguma etapa importante?'. Pratique ouvir uma opinião contrária até o fim antes de responder. Reserve um tempo fixo, mesmo que curto, para revisar decisões importantes antes de executá-las.",
+    underPressure: "Sob pressão, você tende a acelerar ainda mais e assumir o controle da situação, às vezes ignorando o impacto emocional nas pessoas ao redor. Pode ficar mais ríspido, direto ao ponto e com pouca paciência para explicações longas.",
+    communication: "Sua comunicação é objetiva, direta e focada em ação. Vai direto ao assunto, prefere respostas curtas e claras, e pode soar seco ou impositivo para quem espera mais contexto ou gentileza na conversa.",
+    decisionMaking: "Decide rápido com base nas informações disponíveis, priorizando o resultado final sobre a análise exaustiva. Confia na própria leitura da situação e prefere corrigir o rumo depois a esperar certeza total antes de agir.",
+    conflict: "Encara o conflito de frente, sem evitar o confronto. Tende a ser direto sobre o que incomoda, o que pode ser eficiente, mas também pode escalar a tensão se não houver cuidado com o tom usado.",
+    relationships: "Nas relações, é alguém que inspira confiança pela clareza e decisão, mas pode ser percebido como controlador ou pouco receptivo. Melhorar aqui passa por demonstrar mais interesse genuíno pelo outro antes de ir direto à solução, e reconhecer o esforço das pessoas, não só o resultado.",
+    developBalance: "Equilíbrio para o perfil D vem de desacelerar em momentos que pedem escuta e reflexão. Buscar mais paciência com o ritmo alheio e considerar o impacto emocional das próprias decisões amplia a efetividade a longo prazo, sem tirar a força natural de ação.",
+    plan7days: [
+      "Antes de responder a algo que te incomoda, espere 10 segundos antes de falar",
+      "Em uma conversa por dia, faça uma pergunta e escute a resposta completa sem interromper",
+      "Anote uma decisão importante antes de executá-la e liste 2 riscos possíveis",
+      "Reconheça publicamente o trabalho de alguém da sua equipe ou convívio",
+      "Pratique dizer 'entendi seu ponto' antes de argumentar o seu"
+    ],
+    plan30days: [
+      "Semana 1: observe quantas vezes você interrompe outras pessoas e reduza esse número",
+      "Semana 2: delegue uma tarefa que normalmente faria sozinho, e não interfira no processo",
+      "Semana 3: peça feedback direto a alguém próximo sobre como sua comunicação impacta o time",
+      "Semana 4: escolha uma decisão recente e refaça o processo dela com mais tempo de análise antes de agir"
+    ],
+    summaryPhrase: "Você move as coisas para frente. O próximo passo é aprender a levar as pessoas junto."
+  },
+
+  I: {
+    name: "Influência",
+    color: "var(--color-i)",
+    bg: "var(--color-i-bg)",
+    description: "Você é comunicativo, entusiasmado e voltado para pessoas. Gosta de conversar, trocar ideias, motivar o grupo e criar conexões. Ambientes sociais e dinâmicos energizam você, enquanto tarefas isoladas e repetitivas tendem a cansar mais rápido.",
+    strengths: [
+      "Cria conexão e engajamento com facilidade",
+      "Comunica ideias de forma envolvente e motivadora",
+      "Traz otimismo e energia para o ambiente",
+      "É flexível e se adapta bem a mudanças sociais",
+      "Tem facilidade para negociar e persuadir",
+      "Estimula colaboração e clima positivo no grupo"
+    ],
+    challenges: [
+      "Pode perder o foco em detalhes e prazos",
+      "Tende a prometer mais do que consegue entregar",
+      "Dificuldade em lidar com rotina e tarefas repetitivas",
+      "Pode evitar conversas difíceis para não gerar desconforto",
+      "Toma decisões pelo entusiasmo do momento, sem checar dados",
+      "Busca aprovação externa em excesso"
+    ],
+    useStrengths: "Use sua facilidade de comunicação para alinhar pessoas em torno de um objetivo comum. Aproveite seu entusiasmo para apresentar ideias, vender projetos e destravar situações onde falta engajamento. Use sua rede de contatos como vantagem em negociações e parcerias.",
+    handleWeaknesses: "Antes de assumir um compromisso, confirme se realmente há tempo e recurso para cumpri-lo. Crie checklists simples para não perder detalhes importantes. Pratique terminar o que começou antes de se empolgar com a próxima ideia.",
+    underPressure: "Sob pressão, você tende a falar mais e buscar apoio social para lidar com a tensão. Pode ficar disperso, mudar de assunto ou minimizar o problema com otimismo em vez de enfrentá-lo diretamente.",
+    communication: "Sua comunicação é expressiva, animada e cheia de energia. Gosta de contar histórias, usar exemplos e captar a atenção das pessoas. O risco é falar demais e perder objetividade, ou não dar espaço para a escuta.",
+    decisionMaking: "Decide com base em intuição, entusiasmo e no impacto que a decisão terá nas pessoas envolvidas. Prefere opções que gerem engajamento e novidade, e pode subestimar dados técnicos ou riscos concretos.",
+    conflict: "Evita o confronto direto sempre que possível, preferindo suavizar a situação com bom humor ou conversa. Isso pode adiar problemas reais que precisam de uma resposta mais firme e objetiva.",
+    relationships: "É alguém que atrai pessoas com facilidade e cria vínculos rápido, mas pode ser visto como superficial ou pouco confiável em compromissos práticos. Melhorar aqui envolve sustentar promessas com ações concretas e não só com boas intenções.",
+    developBalance: "Equilíbrio para o perfil I vem de aliar entusiasmo com consistência. Aprender a dizer não a compromissos que não cabem na agenda, e desenvolver disciplina para follow-up de tarefas, fortalece a credibilidade sem apagar o carisma natural.",
+    plan7days: [
+      "Escreva os compromissos assumidos no dia e marque quais foram cumpridos",
+      "Antes de aceitar uma nova tarefa, verifique sua agenda real",
+      "Pratique ouvir por 2 minutos sem interromper em cada conversa importante",
+      "Finalize uma tarefa pendente antes de iniciar outra nova",
+      "Dê um feedback difícil a alguém de forma direta e respeitosa"
+    ],
+    plan30days: [
+      "Semana 1: liste todos os compromissos em aberto e priorize os 3 mais importantes",
+      "Semana 2: use um sistema simples (agenda ou lista) para acompanhar prazos",
+      "Semana 3: pratique tomar uma decisão baseada em dados, não só em intuição",
+      "Semana 4: avalie quais relações são realmente próximas versus apenas sociais"
+    ],
+    summaryPhrase: "Você energiza qualquer ambiente. O próximo passo é transformar entusiasmo em constância."
+  },
+
+  S: {
+    name: "Estabilidade",
+    color: "var(--color-s)",
+    bg: "var(--color-s-bg)",
+    description: "Você é calmo, paciente e confiável. Prefere ambientes estáveis, previsíveis e harmoniosos, e valoriza construir relações de confiança ao longo do tempo. Mudanças bruscas e pressão para decidir rápido tendem a gerar desconforto.",
+    strengths: [
+      "É confiável e cumpre o que promete",
+      "Mantém a calma em situações tensas",
+      "Ouve com atenção genuína e é bom em apoiar pessoas",
+      "Trabalha bem em equipe e busca consenso",
+      "É paciente e persistente em tarefas de longo prazo",
+      "Cria um ambiente de segurança e confiança ao redor"
+    ],
+    challenges: [
+      "Dificuldade em lidar com mudanças repentinas",
+      "Evita conflitos mesmo quando eles precisam ser resolvidos",
+      "Pode demorar demais para tomar decisões",
+      "Tem dificuldade em dizer não e acaba sobrecarregado",
+      "Resiste a sair da zona de conforto",
+      "Guarda insatisfações em vez de expressá-las"
+    ],
+    useStrengths: "Use sua estabilidade emocional para ser a referência de calma em momentos de crise ou tensão no grupo. Aproveite sua capacidade de ouvir para fortalecer relações de confiança e ser procurado como conselheiro. Use sua persistência para sustentar projetos de longo prazo que exigem constância.",
+    handleWeaknesses: "Estabeleça um prazo máximo para tomar decisões e respeite-o, mesmo sem 100% de certeza. Pratique expressar uma discordância pequena por semana, começando por situações de baixo risco. Avise com antecedência quando perceber que uma mudança está próxima, para se preparar mentalmente.",
+    underPressure: "Sob pressão, você tende a se retrair, evitar confronto e buscar manter tudo como está. Pode parecer passivo ou indeciso, mesmo tendo uma opinião formada, por medo de gerar atrito.",
+    communication: "Sua comunicação é tranquila, respeitosa e ponderada. Fala pouco mas com intenção, e prioriza manter a harmonia da conversa. O risco é não expressar discordância real por evitar desconforto.",
+    decisionMaking: "Decide de forma cautelosa, buscando consenso e considerando o impacto da decisão nas pessoas envolvidas. Prefere manter a estabilidade a arriscar uma mudança brusca, mesmo quando ela seria benéfica.",
+    conflict: "Evita o conflito ativamente e busca formas de acomodar todos os lados. Isso preserva a harmonia no curto prazo, mas pode acumular frustrações não resolvidas que aparecem mais tarde de forma mais intensa.",
+    relationships: "É alguém em quem as pessoas confiam e se apoiam, por ser presente e leal. O ponto de atenção é começar a expressar suas próprias necessidades e limites, para que a relação não fique desequilibrada.",
+    developBalance: "Equilíbrio para o perfil S vem de aceitar que desconforto pontual é parte de crescimento e mudança. Praticar decisões mais rápidas e se posicionar em conflitos pequenos evita o acúmulo de frustração e fortalece a própria voz.",
+    plan7days: [
+      "Diga uma opinião discordante em uma conversa de baixo risco",
+      "Tome uma decisão pequena em menos de 5 minutos, sem adiar",
+      "Recuse um pedido que normalmente aceitaria só por educação",
+      "Compartilhe algo que te incomodou com alguém de confiança",
+      "Experimente uma pequena mudança na sua rotina, mesmo que simples"
+    ],
+    plan30days: [
+      "Semana 1: identifique 3 situações em que você evita conflito por hábito",
+      "Semana 2: pratique se posicionar em pelo menos uma dessas situações",
+      "Semana 3: estabeleça um prazo para decisões que costuma adiar",
+      "Semana 4: avalie o que mudou na forma como você se comunica e decide"
+    ],
+    summaryPhrase: "Você é o ponto de estabilidade do grupo. O próximo passo é dar mais espaço à sua própria voz."
+  },
+
+  C: {
+    name: "Conformidade",
+    color: "var(--color-c)",
+    bg: "var(--color-c-bg)",
+    description: "Você é analítico, organizado e criterioso. Valoriza precisão, qualidade e dados antes de agir, e prefere seguir processos bem definidos a improvisar. Decisões apressadas ou falta de informação tendem a gerar desconforto.",
+    strengths: [
+      "Analisa informações com profundidade antes de decidir",
+      "Mantém altos padrões de qualidade no que faz",
+      "É organizado e cuidadoso com detalhes",
+      "Identifica riscos e erros que outros não percebem",
+      "É consistente e segue processos com disciplina",
+      "Toma decisões bem fundamentadas"
+    ],
+    challenges: [
+      "Pode demorar demais para decidir por excesso de análise",
+      "Tende ao perfeccionismo, o que trava a execução",
+      "Dificuldade em lidar com ambiguidade ou falta de dados",
+      "Pode ser visto como excessivamente crítico",
+      "Resiste a mudanças que fogem do processo estabelecido",
+      "Evita expor opiniões antes de ter certeza absoluta"
+    ],
+    useStrengths: "Use sua capacidade analítica para antecipar riscos e evitar erros custosos antes que aconteçam. Aproveite seu senso de qualidade para elevar o padrão de qualquer projeto em que estiver envolvido. Use sua organização para criar processos que outros possam seguir com clareza.",
+    handleWeaknesses: "Estabeleça um limite de tempo para análise antes de decidir, mesmo sem informação completa. Pratique aceitar uma versão 'boa o suficiente' em vez de perfeita quando o prazo for curto. Compartilhe uma opinião ou crítica de forma mais direta, sem esperar certeza total.",
+    underPressure: "Sob pressão, você tende a buscar ainda mais dados antes de agir, o que pode travar decisões urgentes. Pode ficar mais reservado, questionador e resistente a agir sem uma base sólida de informação.",
+    communication: "Sua comunicação é precisa, estruturada e baseada em fatos. Prefere dados a opiniões, e pode soar frio ou excessivamente técnico para quem busca uma conversa mais pessoal ou espontânea.",
+    decisionMaking: "Decide de forma cautelosa e bem fundamentada, priorizando dados e análise de risco sobre intuição ou pressa. Prefere errar por excesso de cautela do que por precipitação.",
+    conflict: "Evita o confronto direto e prefere resolver divergências com argumentos lógicos e fatos, não emoção. Pode parecer distante ou inflexível quando o outro lado busca uma resposta mais empática.",
+    relationships: "É alguém confiável tecnicamente e valorizado pela qualidade do trabalho, mas pode parecer distante nas relações pessoais. Melhorar aqui passa por demonstrar mais abertura emocional e flexibilidade com quem pensa de forma menos estruturada.",
+    developBalance: "Equilíbrio para o perfil C vem de aceitar que nem toda decisão exige certeza total. Desenvolver tolerância à imperfeição e mais abertura emocional nas relações amplia a capacidade de agir e conectar sem perder o rigor natural.",
+    plan7days: [
+      "Tome uma decisão pequena sem pesquisar exaustivamente antes",
+      "Entregue algo 'bom o suficiente' em vez de buscar perfeição",
+      "Compartilhe uma opinião pessoal, não só técnica, em uma conversa",
+      "Elogie o esforço de alguém antes de apontar o que pode melhorar",
+      "Aceite uma sugestão de outra pessoa sem questionar todos os detalhes"
+    ],
+    plan30days: [
+      "Semana 1: identifique uma decisão que você está adiando por falta de dados completos e decida mesmo assim",
+      "Semana 2: pratique dar feedback com mais empatia, focando também no que funcionou",
+      "Semana 3: delegue uma tarefa sem revisar cada detalhe",
+      "Semana 4: avalie o quanto o perfeccionismo impactou seus prazos no mês e ajuste"
+    ],
+    summaryPhrase: "Você garante qualidade e precisão. O próximo passo é aceitar que feito, às vezes, é melhor que perfeito."
+  }
+};
+
+/* ---------------------- 7. CONTEÚDO DOS PERFIS MISTOS ---------------------- */
+const mixedProfiles = {
+  DI: {
+    name: "Dominância com Influência",
+    label: "D — Dominância com Influência",
+    color: "var(--color-d)",
+    bg: "var(--color-d-bg)",
+    description: "Você combina a orientação para resultado do perfil D com a energia social do perfil I. Naturalmente, você assume a liderança e vai direto à ação, mas faz isso de forma comunicativa, envolvente e persuasiva, usando entusiasmo para conquistar apoio para suas ideias.",
+    naturalNote: "A Dominância aparece com mais força no seu dia a dia: você decide rápido e busca resultado. A Influência entra como complemento, na forma como você comunica e mobiliza as pessoas ao redor dessas decisões.",
+    strengths: [
+      "Lidera com clareza e ao mesmo tempo engaja o time",
+      "Comunica decisões de forma persuasiva e motivadora",
+      "Age rápido e ainda assim traz as pessoas junto",
+      "Tem carisma para vender ideias e resultado para executá-las",
+      "Assume riscos com confiança e otimismo",
+      "É visto como alguém proativo e inspirador"
+    ],
+    challenges: [
+      "Pode ser impulsivo, decidindo rápido demais para impressionar",
+      "Tende a subestimar detalhes técnicos em nome do ritmo e do discurso",
+      "Pode prometer mais do que consegue entregar por excesso de confiança",
+      "Impaciência com quem precisa de mais tempo ou dados para decidir",
+      "Risco de dominar a conversa e não ouvir objeções importantes"
+    ],
+    useStrengths: "Use a combinação de decisão rápida com comunicação envolvente para liderar mudanças e projetos que exigem tanto ritmo quanto adesão das pessoas. Você é especialmente forte em situações que pedem alguém para assumir a frente e trazer o time junto ao mesmo tempo.",
+    handleWeaknesses: "Antes de comunicar uma decisão com entusiasmo, confirme se ela já está bem fundamentada. Reserve um momento para ouvir objeções antes de seguir em frente. Evite prometer prazos ou resultados apenas para manter o ritmo da conversa.",
+    underPressure: "Sob pressão, essa combinação tende a acelerar o discurso e a ação ao mesmo tempo, buscando resolver rápido e convencer os outros de que está no caminho certo. O risco é agir e comunicar antes de validar se a direção é realmente sólida.",
+    communication: "Comunicação direta, animada e persuasiva. Fala com confiança, usa entusiasmo para reforçar pontos e tende a dominar o espaço da conversa. Pode faltar espaço de escuta real para quem pensa diferente.",
+    decisionMaking: "Decide rápido, com confiança, e comunica a decisão de forma envolvente para gerar adesão imediata. O risco está em decidir com base em entusiasmo do momento mais do que em análise cuidadosa.",
+    conflict: "Enfrenta o conflito de forma direta, mas tenta suavizar com bom humor ou argumentação persuasiva. Pode escalar a tensão se o outro lado não se deixar convencer facilmente.",
+    relationships: "Inspira as pessoas pela combinação de firmeza e carisma, mas pode cansar quem precisa de mais espaço para se expressar. Melhorar aqui significa ouvir mais e impor menos o próprio ritmo nas conversas.",
+    developBalance: "O equilíbrio dessa combinação vem de desacelerar antes de comunicar, garantindo que a decisão tenha base sólida, e de abrir espaço genuíno para ouvir quem discorda, sem tentar convencer o tempo todo.",
+    plan7days: [
+      "Antes de anunciar uma decisão, escreva 2 riscos que ela pode ter",
+      "Escute uma objeção até o fim antes de responder",
+      "Evite prometer algo que ainda não confirmou que é possível",
+      "Peça a opinião de alguém antes de agir em um assunto importante",
+      "Pratique fazer uma pausa de 5 segundos antes de falar em reuniões"
+    ],
+    plan30days: [
+      "Semana 1: mapeie decisões recentes tomadas rápido demais e o que poderia ter sido diferente",
+      "Semana 2: pratique ouvir mais do que falar em pelo menos uma reunião por semana",
+      "Semana 3: valide uma decisão importante com dados antes de comunicá-la com entusiasmo",
+      "Semana 4: peça feedback sobre como seu ritmo impacta quem trabalha com você"
+    ],
+    summaryPhrase: "Você lidera com energia e resultado. O próximo passo é escutar com a mesma intensidade que fala."
+  },
+
+  ID: {
+    name: "Influência com Dominância",
+    label: "I — Influência com Dominância",
+    color: "var(--color-i)",
+    bg: "var(--color-i-bg)",
+    description: "Você combina a energia comunicativa do perfil I com a assertividade do perfil D. Naturalmente, busca conexão, entusiasmo e reconhecimento, mas também tem a confiança para tomar decisões firmes e assumir controle quando necessário.",
+    naturalNote: "A Influência aparece com mais força no seu dia a dia: você se conecta e comunica com entusiasmo. A Dominância entra como complemento, dando a você a confiança para decidir e assumir o controle quando a situação exige.",
+    strengths: [
+      "Comunica com entusiasmo e ainda assim é assertivo quando precisa",
+      "Motiva pessoas e direciona esforços para resultado",
+      "Confortável tanto em negociar quanto em decidir",
+      "Carisma natural somado a disposição para liderar",
+      "Se adapta bem a ambientes sociais e competitivos",
+      "Consegue vender ideias e também executá-las com firmeza"
+    ],
+    challenges: [
+      "Pode falar mais do que ouvir, mesmo em decisões importantes",
+      "Tende a se dispersar em detalhes de execução",
+      "Pode agir por impulso emocional do momento",
+      "Dificuldade em manter consistência em tarefas de longo prazo",
+      "Pode competir por protagonismo em vez de colaborar"
+    ],
+    useStrengths: "Use a combinação de carisma e assertividade para negociar, vender ideias e liderar times em ambientes dinâmicos. Você tem facilidade tanto para engajar quanto para direcionar, o que é raro e valioso em papéis de liderança comercial ou de time.",
+    handleWeaknesses: "Crie um sistema simples para acompanhar compromissos assumidos. Antes de decidir por impulso, pergunte-se se a decisão ainda fará sentido amanhã. Pratique focar em uma tarefa até o fim antes de migrar para a próxima.",
+    underPressure: "Sob pressão, tende a falar mais alto, buscar apoio e ao mesmo tempo tentar assumir controle da situação. Pode parecer instável entre buscar consenso e impor a própria vontade.",
+    communication: "Comunicação expressiva, confiante e persuasiva. Fala com energia e convicção, o que gera adesão rápida, mas pode faltar espaço para ouvir divergências reais.",
+    decisionMaking: "Decide com base em intuição e confiança, combinando entusiasmo com disposição para assumir risco. Tende a validar a decisão pela reação positiva das pessoas mais do que por dados.",
+    conflict: "Enfrenta o conflito com confiança, tentando ao mesmo tempo argumentar e manter o clima positivo. Pode ser inconsistente: ora concilia, ora impõe posição com firmeza.",
+    relationships: "Constrói relações rápido e com facilidade, sendo visto como alguém confiante e cativante. O ponto de atenção é sustentar essas relações com consistência, não só com bom carisma inicial.",
+    developBalance: "O equilíbrio vem de somar consistência à energia natural: terminar o que começa, ouvir mais antes de decidir, e usar a assertividade com mais intenção e menos impulso.",
+    plan7days: [
+      "Finalize uma tarefa pendente antes de começar outra",
+      "Anote os compromissos assumidos no dia e confira ao final se foram cumpridos",
+      "Pratique ouvir uma crítica sem se defender imediatamente",
+      "Antes de decidir algo importante, espere algumas horas antes de agir",
+      "Elogie o resultado de alguém sem competir pelo protagonismo"
+    ],
+    plan30days: [
+      "Semana 1: liste compromissos assumidos e avalie a taxa de cumprimento",
+      "Semana 2: pratique fechar um projeto do início ao fim sem abandonar no meio",
+      "Semana 3: busque dados antes de uma decisão importante, além da intuição",
+      "Semana 4: peça feedback sobre consistência para alguém próximo"
+    ],
+    summaryPhrase: "Você conquista e decide com facilidade. O próximo passo é sustentar o que começa."
+  },
+
+  DC: {
+    name: "Dominância com Conformidade",
+    label: "D — Dominância com Conformidade",
+    color: "var(--color-d)",
+    bg: "var(--color-d-bg)",
+    description: "Você combina a orientação para resultado do perfil D com o rigor analítico do perfil C. Age com decisão e assertividade, mas busca embasar suas decisões com dados e precisão antes de agir.",
+    naturalNote: "A Dominância aparece com mais força: você decide rápido e busca resultado. A Conformidade entra como complemento, trazendo mais critério e exigência técnica para essas decisões.",
+    strengths: [
+      "Decide rápido, mas com base em informação relevante",
+      "Cobra alto padrão de si mesmo e dos outros",
+      "Foco em resultado aliado a atenção à qualidade",
+      "Assume responsabilidade e resolve problemas com rigor técnico",
+      "Consegue equilibrar velocidade com precisão",
+      "É visto como competente e confiável em entregas"
+    ],
+    challenges: [
+      "Pode ser excessivamente crítico e exigente",
+      "Impaciência com quem não atinge o padrão esperado",
+      "Tende a controlar demais o processo em vez de delegar",
+      "Pode parecer frio ou distante nas relações",
+      "Dificuldade em aceitar opiniões que fogem da própria lógica"
+    ],
+    useStrengths: "Use a combinação de decisão rápida e rigor técnico para liderar projetos que exigem tanto velocidade quanto qualidade. Você é especialmente eficaz em resolver problemas complexos sob prazo, sem abrir mão de padrão técnico.",
+    handleWeaknesses: "Pratique reconhecer o esforço das pessoas, não só o resultado técnico entregue. Delegue uma tarefa sem revisar cada detalhe. Modere a cobrança ao dar feedback, equilibrando crítica com reconhecimento.",
+    underPressure: "Sob pressão, tende a assumir controle total do processo e elevar o nível de exigência, o que pode gerar tensão com quem trabalha no ritmo ou padrão diferente do seu.",
+    communication: "Comunicação direta, técnica e objetiva. Vai direto ao ponto com base em dados e fatos, e pode soar excessivamente crítico ou impessoal.",
+    decisionMaking: "Decide rápido, mas exige informação e dados antes de agir. Combina confiança na própria leitura com necessidade de embasamento técnico.",
+    conflict: "Encara o conflito de forma direta e argumentativa, defendendo a posição com lógica e fatos. Pode ser inflexível quando confia fortemente na própria análise.",
+    relationships: "É respeitado pela competência e exigência de qualidade, mas pode ser percebido como frio ou difícil de agradar. Melhorar aqui envolve suavizar a cobrança e demonstrar mais reconhecimento pelo esforço alheio.",
+    developBalance: "O equilíbrio vem de moderar a exigência com mais empatia e flexibilidade, sem abrir mão do padrão de qualidade que é a marca dessa combinação.",
+    plan7days: [
+      "Reconheça o esforço de alguém antes de apontar o que pode melhorar",
+      "Delegue uma tarefa sem revisar cada detalhe dela",
+      "Pratique dar um feedback mais leve, mantendo o ponto principal",
+      "Aceite uma sugestão de outra pessoa mesmo sem concordar 100%",
+      "Pergunte como alguém está se sentindo antes de falar sobre a tarefa"
+    ],
+    plan30days: [
+      "Semana 1: identifique padrões de cobrança excessiva com você mesmo ou outros",
+      "Semana 2: pratique delegar processos inteiros, não só tarefas pequenas",
+      "Semana 3: dê feedbacks equilibrando crítica técnica e reconhecimento",
+      "Semana 4: avalie se a exigência de padrão está ajudando ou travando o time"
+    ],
+    summaryPhrase: "Você entrega com rigor e velocidade. O próximo passo é equilibrar exigência com empatia."
+  },
+
+  CD: {
+    name: "Conformidade com Dominância",
+    label: "C — Conformidade com Dominância",
+    color: "var(--color-c)",
+    bg: "var(--color-c-bg)",
+    description: "Você combina o rigor analítico do perfil C com a assertividade do perfil D. Naturalmente, analisa com cuidado antes de agir, mas quando decide, faz isso com firmeza e confiança.",
+    naturalNote: "A Conformidade aparece com mais força: você analisa e busca precisão antes de agir. A Dominância entra como complemento, dando firmeza e rapidez à execução depois que a análise está pronta.",
+    strengths: [
+      "Decisões bem fundamentadas e executadas com firmeza",
+      "Alto padrão de qualidade aliado a capacidade de agir",
+      "Consegue argumentar com dados de forma assertiva",
+      "É visto como tecnicamente sólido e confiável",
+      "Resolve problemas complexos com método e determinação",
+      "Difícil de convencer com argumentos fracos"
+    ],
+    challenges: [
+      "Pode demorar para decidir e depois agir de forma inflexível",
+      "Tende a impor a própria análise como única correta",
+      "Dificuldade em aceitar decisões tomadas sem dados suficientes",
+      "Pode parecer rígido ou intransigente em discussões",
+      "Baixa tolerância a improviso ou mudança de plano"
+    ],
+    useStrengths: "Use a combinação de análise cuidadosa e firmeza na execução para liderar projetos técnicos que exigem precisão e disciplina de entrega. Sua argumentação bem fundamentada tem grande poder de convencimento.",
+    handleWeaknesses: "Pratique aceitar decisões tomadas com menos dados do que você gostaria, quando o prazo exigir. Esteja aberto a mudar de posição diante de um bom argumento, mesmo que fuja da sua análise inicial. Modere o tom ao defender um ponto de vista.",
+    underPressure: "Sob pressão, tende a fechar-se ainda mais na própria análise e defender a posição com firmeza, resistindo a mudanças de última hora mesmo quando o contexto pede flexibilidade.",
+    communication: "Comunicação técnica, estruturada e assertiva. Argumenta com dados e defende o ponto de vista com confiança, podendo soar inflexível diante de divergências.",
+    decisionMaking: "Analisa profundamente antes de decidir, e uma vez decidido, age com firmeza e resistência a mudanças de rumo.",
+    conflict: "Defende a posição com argumentos técnicos e firmeza, tendo dificuldade em ceder mesmo diante de contra-argumentos razoáveis.",
+    relationships: "É respeitado pela solidez técnica e segurança nas posições, mas pode ser visto como inflexível. Melhorar aqui envolve mais abertura para outras perspectivas, mesmo sem dados completos.",
+    developBalance: "O equilíbrio vem de aceitar que nem toda decisão precisa de certeza total, e que flexibilidade em pontos de vista não é fraqueza.",
+    plan7days: [
+      "Aceite uma sugestão de outra pessoa sem exigir dados completos",
+      "Pratique dizer 'pode ser que eu esteja errado' em uma discussão",
+      "Tome uma decisão pequena mais rápido do que o habitual",
+      "Modere o tom ao defender um ponto de vista técnico",
+      "Pergunte a opinião de alguém antes de fechar uma posição"
+    ],
+    plan30days: [
+      "Semana 1: identifique uma posição que você defendeu com rigidez recentemente",
+      "Semana 2: pratique ceder em pontos de menor importância nas discussões",
+      "Semana 3: tome uma decisão importante com um prazo mais curto que o habitual",
+      "Semana 4: peça feedback sobre como sua firmeza é percebida pelos outros"
+    ],
+    summaryPhrase: "Sua análise é sólida e sua execução é firme. O próximo passo é abrir espaço para o improvável."
+  },
+
+  IS: {
+    name: "Influência com Estabilidade",
+    label: "I — Influência com Estabilidade",
+    color: "var(--color-i)",
+    bg: "var(--color-i-bg)",
+    description: "Você combina a energia social do perfil I com a calma e lealdade do perfil S. Gosta de se conectar com as pessoas, mas de forma mais tranquila, constante e voltada para relações duradouras.",
+    naturalNote: "A Influência aparece com mais força: você se conecta e se comunica com facilidade. A Estabilidade entra como complemento, trazendo constância e cuidado para essas relações ao longo do tempo.",
+    strengths: [
+      "Cria conexões genuínas e duradouras",
+      "Comunica-se com calor humano e empatia",
+      "É bom ouvinte e ao mesmo tempo comunicativo",
+      "Traz leveza para o ambiente sem perder a confiabilidade",
+      "Trabalha bem em equipe, unindo pessoas",
+      "É paciente e ao mesmo tempo sociável"
+    ],
+    challenges: [
+      "Pode evitar conflitos mesmo quando precisa se posicionar",
+      "Dificuldade em dizer não por medo de desagradar",
+      "Tende a priorizar harmonia sobre resultado quando os dois competem",
+      "Pode se sobrecarregar tentando agradar a todos",
+      "Baixa assertividade em decisões que exigem firmeza"
+    ],
+    useStrengths: "Use sua combinação de simpatia e constância para construir relações de confiança de longo prazo, seja com clientes, equipe ou parceiros. Você é especialmente bom em manter um ambiente colaborativo e acolhedor.",
+    handleWeaknesses: "Pratique se posicionar mesmo quando isso gera algum desconforto. Estabeleça limites claros para não se sobrecarregar tentando agradar todo mundo. Separe a necessidade de harmonia da necessidade de resolver um problema real.",
+    underPressure: "Sob pressão, tende a buscar apoio social e evitar confronto, podendo parecer indeciso entre manter a boa relação e resolver o problema de fato.",
+    communication: "Comunicação calorosa, acolhedora e atenta ao outro. Fala com entusiasmo moderado e valoriza ouvir tanto quanto falar.",
+    decisionMaking: "Decide considerando o impacto nas pessoas e buscando manter a harmonia do grupo, o que pode atrasar decisões que exigem mais objetividade.",
+    conflict: "Evita o confronto direto, buscando sempre uma saída que agrade a todos. Isso pode adiar a resolução real de problemas mais sérios.",
+    relationships: "É alguém querido e confiável, com grande capacidade de gerar vínculo. O ponto de atenção é aprender a se posicionar sem medo de perder a boa relação.",
+    developBalance: "O equilíbrio vem de somar mais assertividade à simpatia natural, aprendendo que discordar não é o mesmo que romper uma relação.",
+    plan7days: [
+      "Diga não a um pedido que normalmente aceitaria por educação",
+      "Se posicione em uma conversa mesmo com receio de desagradar",
+      "Tome uma decisão sem consultar a opinião de todos antes",
+      "Compartilhe uma opinião divergente de forma tranquila e direta",
+      "Pratique manter o foco em uma conversa mesmo que ela fique tensa"
+    ],
+    plan30days: [
+      "Semana 1: identifique situações em que você evita se posicionar por medo do conflito",
+      "Semana 2: pratique se posicionar em pelo menos uma dessas situações por semana",
+      "Semana 3: estabeleça um limite claro com alguém que pede demais de você",
+      "Semana 4: avalie como isso impactou suas relações e sua energia"
+    ],
+    summaryPhrase: "Você une as pessoas com leveza e lealdade. O próximo passo é encontrar sua própria voz nos momentos difíceis."
+  },
+
+  SI: {
+    name: "Estabilidade com Influência",
+    label: "S — Estabilidade com Influência",
+    color: "var(--color-s)",
+    bg: "var(--color-s-bg)",
+    description: "Você combina a calma e constância do perfil S com a sociabilidade do perfil I. É naturalmente paciente e confiável, e usa isso para criar um ambiente acolhedor e positivo ao seu redor.",
+    naturalNote: "A Estabilidade aparece com mais força: você é constante e confiável. A Influência entra como complemento, trazendo leveza, simpatia e comunicação mais expressiva para o seu jeito de ser.",
+    strengths: [
+      "É confiável e ao mesmo tempo agradável de conviver",
+      "Cria um ambiente estável e positivo para o grupo",
+      "Ouve com atenção e comunica com leveza",
+      "É paciente e mantém boas relações no longo prazo",
+      "Serve como ponto de apoio emocional para outras pessoas",
+      "Colabora bem em equipe sem gerar atrito"
+    ],
+    challenges: [
+      "Evita conflitos mesmo quando é necessário se posicionar",
+      "Pode se acomodar demais em situações que pedem mudança",
+      "Dificuldade em tomar decisões rápidas sob pressão social",
+      "Tende a priorizar o bem-estar do grupo acima do próprio",
+      "Pode guardar frustrações para não desagradar ninguém"
+    ],
+    useStrengths: "Use sua combinação de estabilidade e simpatia para ser o ponto de equilíbrio emocional de um grupo ou equipe, mantendo relações de confiança de longo prazo sem perder a leveza do dia a dia.",
+    handleWeaknesses: "Pratique expressar uma discordância pequena antes que ela vire um grande desconforto acumulado. Tome decisões dentro de um prazo definido, mesmo que a opção não seja unânime. Cuide para que a busca por harmonia não custe suas próprias necessidades.",
+    underPressure: "Sob pressão, tende a se retrair e buscar manter o clima agradável, evitando expressar o que realmente pensa até que a situação se torne insustentável.",
+    communication: "Comunicação gentil, acolhedora e paciente. Fala de forma tranquila, buscando manter a boa relação acima de tudo, o que pode limitar a clareza em momentos de discordância real.",
+    decisionMaking: "Decide de forma cautelosa, buscando o consenso do grupo e evitando decisões que possam gerar desconforto social.",
+    conflict: "Evita o confronto ativamente, preferindo acomodar os diferentes lados. Frustrações não expressas podem se acumular e aparecer de forma inesperada depois.",
+    relationships: "É uma presença estabilizadora e querida, mas pode se anular para manter a paz. Melhorar aqui envolve equilibrar o cuidado com o outro e o cuidado consigo mesmo.",
+    developBalance: "O equilíbrio vem de aprender que se posicionar não compromete a boa relação construída, e que decisões rápidas ocasionais também fazem parte de um ambiente saudável.",
+    plan7days: [
+      "Expresse uma opinião divergente em uma conversa de baixo risco",
+      "Tome uma decisão pequena dentro de um prazo curto",
+      "Diga como você realmente se sente sobre algo que te incomodou",
+      "Recuse um pedido que vai além do que você pode oferecer",
+      "Note quando estiver se acomodando por medo de gerar desconforto"
+    ],
+    plan30days: [
+      "Semana 1: mapeie situações em que você se acomoda para evitar atrito",
+      "Semana 2: pratique se posicionar em uma dessas situações",
+      "Semana 3: estabeleça prazos para decisões que costuma adiar",
+      "Semana 4: avalie o equilíbrio entre cuidar dos outros e de si mesmo"
+    ],
+    summaryPhrase: "Você é o equilíbrio emocional do grupo. O próximo passo é incluir a si mesmo nesse cuidado."
+  },
+
+  SC: {
+    name: "Estabilidade com Conformidade",
+    label: "S — Estabilidade com Conformidade",
+    color: "var(--color-s)",
+    bg: "var(--color-s-bg)",
+    description: "Você combina a calma e lealdade do perfil S com o rigor analítico do perfil C. É paciente e confiável, e usa isso junto com atenção a detalhes e qualidade para entregar um trabalho consistente e bem-feito.",
+    naturalNote: "A Estabilidade aparece com mais força: você é constante e confiável. A Conformidade entra como complemento, trazendo mais precisão e critério técnico para o seu jeito de trabalhar.",
+    strengths: [
+      "É confiável, consistente e detalhista",
+      "Mantém a calma mesmo em tarefas complexas",
+      "Segue processos com disciplina e cuidado",
+      "Entrega trabalho de qualidade de forma constante",
+      "É paciente para lidar com tarefas longas ou repetitivas",
+      "Gera confiança pela previsibilidade e precisão"
+    ],
+    challenges: [
+      "Pode demorar demais para agir por excesso de cautela",
+      "Dificuldade em lidar com mudanças ou imprevistos",
+      "Evita se posicionar mesmo quando percebe um erro",
+      "Tende ao perfeccionismo combinado com resistência a mudança",
+      "Pode se sobrecarregar por não delegar ou pedir ajuda"
+    ],
+    useStrengths: "Use a combinação de constância e precisão para entregar trabalho de alta qualidade em processos que exigem atenção contínua e confiabilidade ao longo do tempo. Você é a base sólida que outros perfis mais dispersos costumam precisar.",
+    handleWeaknesses: "Estabeleça prazos para decisões e revisões, evitando o ciclo de análise infinita. Pratique expressar uma opinião divergente mesmo com receio de gerar desconforto. Aceite ajuda ou delegue parte do trabalho quando a carga estiver alta.",
+    underPressure: "Sob pressão, tende a se fechar ainda mais em processo e detalhe, buscando segurança na precisão em vez de agir com a urgência que a situação pede.",
+    communication: "Comunicação calma, cuidadosa e estruturada. Fala com precisão, prefere pensar antes de responder, e pode demorar para expressar posições ou discordâncias.",
+    decisionMaking: "Decide de forma lenta e cautelosa, buscando o máximo de segurança e informação antes de agir, priorizando estabilidade sobre velocidade.",
+    conflict: "Evita o confronto e busca resolver divergências com calma e lógica, mas pode adiar demais a resolução de um problema por desconforto com o conflito direto.",
+    relationships: "É uma pessoa confiável e consistente, valorizada pela qualidade e lealdade, mas pode parecer distante ou reservada. Melhorar aqui envolve se abrir mais e se posicionar quando necessário.",
+    developBalance: "O equilíbrio vem de aceitar mais ritmo e imprevisibilidade sem perder a qualidade que é a marca dessa combinação, e de se posicionar com mais frequência.",
+    plan7days: [
+      "Tome uma decisão dentro de um prazo mais curto que o habitual",
+      "Expresse uma opinião divergente em uma situação de baixo risco",
+      "Delegue uma parte de uma tarefa que normalmente faria sozinho",
+      "Aceite uma mudança pequena na rotina sem resistência",
+      "Pratique responder mais rápido em uma conversa importante"
+    ],
+    plan30days: [
+      "Semana 1: identifique decisões que você está adiando por excesso de cautela",
+      "Semana 2: pratique decidir com prazos definidos",
+      "Semana 3: delegue processos inteiros e observe o resultado",
+      "Semana 4: avalie o quanto isso melhorou seu ritmo sem perder qualidade"
+    ],
+    summaryPhrase: "Você entrega consistência e qualidade. O próximo passo é ganhar ritmo sem perder a base sólida."
+  },
+
+  CS: {
+    name: "Conformidade com Estabilidade",
+    label: "C — Conformidade com Estabilidade",
+    color: "var(--color-c)",
+    bg: "var(--color-c-bg)",
+    description: "Você combina o rigor analítico do perfil C com a paciência e lealdade do perfil S. Analisa com cuidado antes de agir, e faz isso de forma calma, constante e colaborativa.",
+    naturalNote: "A Conformidade aparece com mais força: você busca precisão e critério antes de agir. A Estabilidade entra como complemento, trazendo calma e constância para a forma como você executa.",
+    strengths: [
+      "Entrega trabalho preciso, consistente e confiável",
+      "Mantém a calma mesmo diante de tarefas complexas",
+      "Segue processos com disciplina e sem pressa desnecessária",
+      "É paciente e detalhista ao mesmo tempo",
+      "Gera confiança pela previsibilidade e qualidade técnica",
+      "Colabora bem em ambientes que exigem método"
+    ],
+    challenges: [
+      "Tende a evitar decisões rápidas mesmo quando necessárias",
+      "Resiste a mudanças que fogem do processo conhecido",
+      "Pode se sobrecarregar por dificuldade em delegar",
+      "Evita expor opiniões antes de ter certeza total",
+      "Pode parecer excessivamente cauteloso ou lento para o grupo"
+    ],
+    useStrengths: "Use a combinação de rigor técnico e paciência para conduzir processos longos e complexos que exigem consistência e atenção a detalhes ao longo do tempo, sem perder a qualidade no caminho.",
+    handleWeaknesses: "Estabeleça prazos claros para decisões e não os ultrapasse. Pratique delegar uma tarefa inteira, mesmo sem revisar cada detalhe. Compartilhe uma opinião antes de ter 100% de certeza, quando o contexto exigir agilidade.",
+    underPressure: "Sob pressão, tende a buscar ainda mais segurança em dados e processo, o que pode atrasar respostas que a situação exige com urgência.",
+    communication: "Comunicação calma, técnica e cuidadosa. Fala com precisão, evita se expor sem certeza, e pode demorar para se posicionar em temas sensíveis.",
+    decisionMaking: "Decide de forma lenta e criteriosa, priorizando segurança e precisão sobre velocidade, buscando o mínimo de risco possível.",
+    conflict: "Evita o confronto direto, preferindo resolver divergências com lógica, dados e calma, o que pode adiar a resolução de tensões reais entre pessoas.",
+    relationships: "É uma pessoa confiável tecnicamente e emocionalmente estável, mas pode parecer reservada ou distante. Melhorar aqui envolve se posicionar mais e aceitar avançar com informação incompleta quando necessário.",
+    developBalance: "O equilíbrio vem de aceitar mais ritmo nas decisões e mais abertura emocional nas relações, sem abrir mão da qualidade e da calma que são a base dessa combinação.",
+    plan7days: [
+      "Tome uma decisão com um prazo mais curto que o normal",
+      "Compartilhe uma opinião pessoal, não só técnica, em uma conversa",
+      "Delegue uma tarefa completa sem revisar cada etapa",
+      "Aceite uma mudança de plano sem grande resistência",
+      "Pratique se posicionar em um tema sem ter 100% de certeza"
+    ],
+    plan30days: [
+      "Semana 1: identifique decisões adiadas por excesso de cautela",
+      "Semana 2: pratique decidir com prazos definidos e mais objetividade",
+      "Semana 3: delegue processos inteiros e acompanhe à distância",
+      "Semana 4: avalie o ganho de ritmo sem perda de qualidade"
+    ],
+    summaryPhrase: "Você entrega segurança e precisão. O próximo passo é ganhar agilidade sem perder o rigor."
+  }
+};
+
+const PROFILE_ORDER = ["D","I","S","C"];
+
+/* ---------------------- 8. FINALIZAÇÃO E RENDERIZAÇÃO DO RESULTADO ---------------------- */
+function finishTest(){
+  const scores = calculateScores();
+  const pct = calculatePercentages(scores);
+  const result = determineProfile(scores);
+  renderResult(scores, pct, result);
+  showScreen("screen-result");
+}
+
+function listToHtml(arr){
+  return "<ul>" + arr.map(item => `<li>${item}</li>`).join("") + "</ul>";
+}
+
+function renderResult(scores, pct, result){
+  const container = document.getElementById("result-card");
+
+  const isMixed = result.type === "mixed";
+  const data = isMixed ? mixedProfiles[result.comboKey] : profiles[result.primary];
+
+  const mainColor = data.color;
+  const mainBg = data.bg;
+
+  const titleText = isMixed
+    ? `Seu perfil é misto ${result.comboKey} — ${data.name}`
+    : `Seu perfil predominante é ${result.primary} — ${profiles[result.primary].name}`;
+
+  // ---- Distribuição dos perfis (barras) ----
+  const barMap = { D:"bar-d", I:"bar-i", S:"bar-s", C:"bar-c" };
+  const nameMap = { D:"Dominância", I:"Influência", S:"Estabilidade", C:"Conformidade" };
+
+  let distributionHtml = "";
+  PROFILE_ORDER.forEach(letter => {
+    distributionHtml += `
+      <div class="dist-row ${barMap[letter]}">
+        <div class="dist-label">${letter} · ${nameMap[letter]}</div>
+        <div class="dist-bar-outer"><div class="dist-bar-inner" style="width:${pct[letter]}%"></div></div>
+        <div class="dist-pct">${pct[letter]}%</div>
+      </div>`;
+  });
+
+  // ---- Destaque do(s) perfil(is) principal(is) ----
+  let highlightHtml = "";
+  if(isMixed){
+    highlightHtml = `<div class="profile-highlight" style="background:${mainColor}">
+      ${result.primary} + ${result.secondary} — ${data.name}
+    </div>`;
+  } else {
+    highlightHtml = `<div class="profile-highlight" style="background:${mainColor}">
+      ${result.primary} — ${profiles[result.primary].name}
+    </div>`;
+  }
+
+  // ---- Nota de tendência secundária (quando há equilíbrio mas sem combinação dedicada) ----
+  let secondaryNoteHtml = "";
+  if(!isMixed && result.secondary){
+    secondaryNoteHtml = `<div class="info-block">
+      Sua pontuação também mostra uma tendência relevante no perfil <strong>${result.secondary} — ${nameMap[result.secondary]}</strong>.
+      Vale observar como essa característica aparece em conjunto com o seu perfil principal no seu comportamento do dia a dia.
+    </div>`;
+  }
+
+  // ---- Descrição / "o que isso diz sobre você" ----
+  const description = isMixed
+    ? `${data.description} ${data.naturalNote}`
+    : data.description;
+
+  // ---- Monta HTML completo do resultado ----
+  container.innerHTML = `
+    <div class="result-title">
+      <span class="badge" style="background:${mainColor}">Resultado do diagnóstico</span>
+      <h2>${titleText}</h2>
+      <p class="lead">Diagnóstico comportamental baseado nas suas 50 respostas — ferramenta de autoconhecimento, não um laudo clínico.</p>
+    </div>
+
+    ${highlightHtml}
+
+    <div class="section-block" style="border-top:none; margin-top:18px;">
+      <h3>Distribuição dos perfis</h3>
+      <div class="distribution">${distributionHtml}</div>
+    </div>
+
+    ${secondaryNoteHtml}
+
+    <div class="section-block">
+      <h3>O que isso diz sobre você</h3>
+      <p>${description}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>Seus principais pontos fortes</h3>
+      ${listToHtml(data.strengths)}
+    </div>
+
+    <div class="section-block">
+      <h3>Seus principais desafios</h3>
+      ${listToHtml(data.challenges)}
+    </div>
+
+    <div class="section-block">
+      <h3>Como usar melhor seus pontos fortes</h3>
+      <p>${data.useStrengths}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>Como lidar com seus pontos fracos</h3>
+      <p>${data.handleWeaknesses}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>Como você tende a agir sob pressão</h3>
+      <p>${data.underPressure}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>Como você se comunica</h3>
+      <p>${data.communication}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>Como você toma decisões</h3>
+      <p>${data.decisionMaking}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>Como você lida com conflitos</h3>
+      <p>${data.conflict}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>Como melhorar seus relacionamentos</h3>
+      <p>${data.relationships}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>Como desenvolver equilíbrio pessoal</h3>
+      <p>${data.developBalance}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>Plano prático de evolução em 7 dias</h3>
+      ${listToHtml(data.plan7days)}
+    </div>
+
+    <div class="section-block">
+      <h3>Plano prático de evolução em 30 dias</h3>
+      ${listToHtml(data.plan30days)}
+    </div>
+
+    <div class="summary-phrase">"${data.summaryPhrase}"</div>
+
+    <div class="disclaimer" style="margin-top:26px;">
+      <strong>Lembrete:</strong> este resultado é uma ferramenta de reflexão comportamental baseada no modelo DISC, sem validade como diagnóstico psicológico ou clínico. Ele não substitui terapia, avaliação psicológica ou orientação profissional especializada. Use-o como ponto de partida para se observar, não como um rótulo definitivo.
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="restartTest()">Refazer teste</button>
+      <button class="btn btn-secondary" onclick="copyResult()">Copiar resultado</button>
+      <button class="btn btn-ghost" onclick="window.print()">Imprimir / Salvar PDF</button>
+    </div>
+    <div class="copy-feedback" id="copy-feedback"></div>
+  `;
+
+  // guarda dados para uso na cópia de texto
+  window.__lastResult = { scores, pct, result, data, titleText };
+}
+
+/* ---------------------- 9. FUNCIONALIDADES EXTRAS ---------------------- */
+function restartTest(){
+  currentIndex = 0;
+  answers = new Array(TOTAL_QUESTIONS).fill(null);
+  showScreen("screen-intro");
+}
+
+function copyResult(){
+  const r = window.__lastResult;
+  if(!r) return;
+
+  const nameMap = { D:"Dominância", I:"Influência", S:"Estabilidade", C:"Conformidade" };
+  let text = `DIAGNÓSTICO DISC DE AUTOCONHECIMENTO\n`;
+  text += `${r.titleText}\n\n`;
+  text += `Distribuição dos perfis:\n`;
+  PROFILE_ORDER.forEach(l => { text += `- ${l} (${nameMap[l]}): ${r.pct[l]}%\n`; });
+  text += `\nO que isso diz sobre você:\n${r.data.description}\n`;
+  text += `\nPontos fortes:\n` + r.data.strengths.map(s => `- ${s}`).join("\n");
+  text += `\n\nDesafios:\n` + r.data.challenges.map(s => `- ${s}`).join("\n");
+  text += `\n\nComo usar melhor seus pontos fortes:\n${r.data.useStrengths}`;
+  text += `\n\nComo lidar com seus pontos fracos:\n${r.data.handleWeaknesses}`;
+  text += `\n\nSob pressão:\n${r.data.underPressure}`;
+  text += `\n\nComunicação:\n${r.data.communication}`;
+  text += `\n\nTomada de decisão:\n${r.data.decisionMaking}`;
+  text += `\n\nConflitos:\n${r.data.conflict}`;
+  text += `\n\nRelacionamentos:\n${r.data.relationships}`;
+  text += `\n\nEquilíbrio pessoal:\n${r.data.developBalance}`;
+  text += `\n\nPlano de 7 dias:\n` + r.data.plan7days.map(s => `- ${s}`).join("\n");
+  text += `\n\nPlano de 30 dias:\n` + r.data.plan30days.map(s => `- ${s}`).join("\n");
+  text += `\n\nResumo: "${r.data.summaryPhrase}"`;
+  text += `\n\n(Ferramenta de autoconhecimento comportamental — não é um diagnóstico psicológico clínico.)`;
+
+  const feedback = document.getElementById("copy-feedback");
+
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(() => {
+      feedback.textContent = "Resultado copiado para a área de transferência.";
+      setTimeout(() => feedback.textContent = "", 3000);
+    }).catch(() => fallbackCopy(text, feedback));
+  } else {
+    fallbackCopy(text, feedback);
+  }
+}
+
+function fallbackCopy(text, feedback){
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  try{
+    document.execCommand("copy");
+    feedback.textContent = "Resultado copiado para a área de transferência.";
+  } catch(e){
+    feedback.textContent = "Não foi possível copiar automaticamente. Selecione e copie manualmente.";
+  }
+  document.body.removeChild(textarea);
+  setTimeout(() => feedback.textContent = "", 3000);
+}
+</script>
+</body>
+</html>
